@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Haxball Lite",
+  "version": "1.0.0",
+  "description": "Extensiones de rendimiento y UI para Haxball Lite",
+
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.haxball.com/*",
+        "*://haxball.com/*",
+        "*://html5.haxball.com/*"
+      ],
+      "js": [
+        "core.js",
+        "ads.js",
+        "stretched.js",
+        "header.js",
+        "spotify.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+
+  "host_permissions": [
+    "*://www.haxball.com/*",
+    "*://haxball.com/*",
+    "*://html5.haxball.com/*",
+    "*://127.0.0.1/*",
+    "*://localhost/*",
+    "*://api.spotify.com/*",
+    "*://accounts.spotify.com/*"
+  ]
+}

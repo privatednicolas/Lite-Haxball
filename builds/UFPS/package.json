@@ -1,0 +1,49 @@
+{
+  "name": "haxball-lite",
+  "version": "1.0.0",
+  "description": "Cliente optimizado de HaxBall",
+  "author": "Haxball Lite",
+  "main": "main.js",
+
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64"
+  },
+
+  "build": {
+    "appId": "com.haxball.lite",
+    "productName": "Haxball Lite",
+    "publish": null,
+
+    "files": [
+      "main.js",
+      "game-min.js",
+      "preload.js",
+      "extensions/**/*",
+      "node_modules/**/*",
+      "!node_modules/electron-builder/**",
+      "!node_modules/.cache/**"
+    ],
+
+    "win": {
+      "target": "nsis",
+      "requestedExecutionLevel": "requireAdministrator"
+    },
+
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerLanguages": ["es_ES", "en_US"],
+      "language": "3082"
+    },
+
+    "directories": {
+      "output": "dist"
+    }
+  },
+
+  "devDependencies": {
+    "electron": "^22.3.27",
+    "electron-builder": "^26.8.1"
+  }
+}
